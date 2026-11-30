@@ -3,6 +3,9 @@
 		"A lead tied to a post, or shot on an arrow, to measure by, walk a circle round, rappel on and climb."
 	],
 	"versions": {
+		"1.1.4": [
+			"Holding the lead at its length is a button on the server's action menu."
+		],
 		"1.1.3": [
 			"Describes itself in one short line of what it adds."
 		],
