@@ -41,6 +41,8 @@ public class Main implements ModInitializer {
 
 		PandoricalApi.keybinds().register(MOD_ID + ":hold", KeybindApi.letter('K'), "Hold the lead at this length", Tethers::toggle);
 		PandoricalApi.keybinds().bindByDefault(MOD_ID + ":hold");
+		// On the server's action menu too: a key reached for now and then is easy to forget.
+		PandoricalApi.actionMenus().promoteKeybind(MOD_ID + ":hold", "minecraft:lead");
 		PandoricalApi.commandHelp().describe("/lead hold", "Hold the lead you are holding at the length it runs now.");
 		PandoricalApi.commandHelp().describe("/lead hold <length>", "Hold the lead at this many blocks.");
 		PandoricalApi.commandHelp().describe("/lead free", "Let the lead run free again.");
