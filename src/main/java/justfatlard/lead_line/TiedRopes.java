@@ -132,6 +132,12 @@ public final class TiedRopes {
 		released.remove(id);
 	}
 
+	/** Nobody is on a rope once the server stops; the next world starts with none. */
+	static void clear() {
+		grips.clear();
+		released.clear();
+	}
+
 	/** How far down the tied rope this player is from its high end, or null when they are on none. */
 	public static Double downOf(ServerPlayer player) {
 		Grip grip = grips.get(player.getUUID());

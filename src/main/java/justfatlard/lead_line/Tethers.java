@@ -110,7 +110,12 @@ public final class Tethers {
 			Set<CopperGolem> loaded = golems.get(level);
 			if (loaded != null && loaded.remove(golem) && loaded.isEmpty()) golems.remove(level);
 		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> golems.clear());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			golems.clear();
+			tethers.clear();
+			jumping.clear();
+			TiedRopes.clear();
+		});
 	}
 
 	/** The loaded copper golems in this level whose bounds touch the box and that pass the test. */
