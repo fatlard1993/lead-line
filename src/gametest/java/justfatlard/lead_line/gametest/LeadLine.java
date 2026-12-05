@@ -237,6 +237,26 @@ public final class LeadLine implements FabricClientGameTest {
 			}
 			check(highest < backGround + 1.3, "backing away on the lead lifted the player: " + backGround + " to " + highest);
 
+			// Standing on the ground at its length, a tick the server reads them in the air, as one falling behind
+			// and taking several of the client's moves at once does: the lead still draws them back flat, never up
+			// its arc. The tick is the mod's own, run with the ground taken from under the reading and the lead held
+			// a little short of where they stand, so it has them that tick.
+			context.waitTicks(20);
+			check(server.computeOnServer(s -> connection.getServerPlayer().onGround()), "the player is not standing on the ground at the lead's length");
+			double standing = server.computeOnServer(s -> connection.getServerPlayer().getY());
+			double drawnUp = server.computeOnServer(s -> {
+				ServerPlayer player = connection.getServerPlayer();
+				Tethers.hold(player, Tethers.reach(player, Tethers.holderOf(player)) - 0.3);
+				player.setOnGround(false);
+				Tethers.tick(s);
+				return player.getDeltaMovement().y;
+			});
+			check(drawnUp < 0.02, "a tick read in the air drew the player standing at the lead's length upward: " + drawnUp);
+			context.waitTicks(20);
+			double settled = server.computeOnServer(s -> connection.getServerPlayer().getY());
+			check(settled < standing + 0.1 && server.computeOnServer(s -> connection.getServerPlayer().onGround()),
+				"a tick read in the air left the player hung off the ground on the lead: " + standing + " to " + settled);
+
 			// The key twice: run free, then let go, the lead left in its arrow.
 			server.runOnServer(s -> Tethers.toggle(connection.getServerPlayer()));
 			server.runOnServer(s -> Tethers.toggle(connection.getServerPlayer()));
