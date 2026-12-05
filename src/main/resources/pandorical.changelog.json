@@ -3,6 +3,11 @@
 		"A lead tied to a post, or shot on an arrow, to measure by, walk a circle round, rappel on and climb."
 	],
 	"versions": {
+		"1.1.5": [
+			"Every player's lead, rope grip and jump are forgotten when the server stops, so the next world opened in the same game starts with none.",
+			"A mod menu icon: steve rappelling down a stone cliff, leaning out on a lead run over the lip from a fence post at the top.",
+			"Backing away on a held lead keeps you on the ground even when the server lags, instead of lifting you up the lead's arc."
+		],
 		"1.1.4": [
 			"Holding the lead at its length is a button on the server's action menu."
 		],
