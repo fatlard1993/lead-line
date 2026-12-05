@@ -14,7 +14,7 @@ The lead runs up to 48 blocks from the post before it snaps, rather than vanilla
 
 ## Holding It At A Length
 
-Press **K** (rebindable, under Pandorical) and the lead is held at the length it runs now; press it again to let it run free. `/lead hold` does the same, and `/lead hold <length>` holds it at a length you name.
+Press **K** (rebindable, under Pandorical, and a button on the server's action menu too) and the lead is held at the length it runs now; press it again to let it run free. `/lead hold` does the same, `/lead hold <length>` holds it at a length you name, from 1 to 46 blocks, and `/lead free` lets it run.
 
 Held, the lead will not let you past its length: walk it taut round the post and you walk a perfect circle, which is how a round tower, a fountain or a dome's footprint gets laid out.
 
@@ -30,15 +30,15 @@ A lead and an arrow, crafted together, make a lead arrow (three of each in a [Fl
 
 It ties to a block within 46 blocks of you; farther, it lands as a lead arrow to fetch. A new lead arrow lets go of whatever lead you held before it, from a post or another arrow.
 
+Shoot a lead arrow at a creature that can wear a lead and it comes away on yours, unhurt, the way a lead put on by hand would; the arrow drops beside it, a plain one. Past twelve blocks, as far as a lead reaches a creature, or at one already on somebody's lead, it glances off and drops as a lead arrow still.
+
 Click a fence with an arrow's lead in hand and it is tied off there, running from the arrow to the fence: a fixed rope up a cliff, across a gap, wherever the arrow went, out to 48 blocks. Click the knot to take it back in hand.
+
+The lead lives in the arrow. Walk up and take the arrow back and its lead comes with it, as one lead arrow; break the block it is stuck in and it falls, still a lead arrow. While you hang on it, though, it stays in: you cannot pull it out from under yourself, and nobody else can pull it out from under you. Tied off at a fence, anyone may take it back, lead and all. Only a lead that snaps, walked past 48 blocks, drops the lead itself, leaving a plain arrow behind.
 
 ## Climbing A Tied Rope
 
 A rope tied off at both ends, an arrow's lead tied to a fence or a lead from one post to another, is climbed the way a lead in hand is. **Sneak** within reach of it to take hold where you are, and keep holding sneak to climb toward its high end; let go of sneak and it still holds you. Each **jump** lets you down a step, and a jump past its foot drops you off the end. Press **K** to let go. Where a lead in hand lets you swing anywhere within its length, a tied rope keeps you on its line: up a cliff, along the underside of a bridge, or across a gap hand over hand.
-
-Shoot a lead arrow at a creature that can wear a lead and it comes away on yours, unhurt, the way a lead put on by hand would; the arrow drops beside it, a plain one. Past twelve blocks, as far as a lead reaches a creature, or at one already on somebody's lead, it glances off and drops as a lead arrow still.
-
-The lead lives in the arrow. Walk up and take the arrow back and its lead comes with it, as one lead arrow; break the block it is stuck in and it falls, still a lead arrow. While you hang on it, though, it stays in: you cannot pull it out from under yourself, and nobody else can pull it out from under you. Tied off at a fence, anyone may take it back, lead and all. Only a lead that snaps, walked past 48 blocks, drops the lead itself, leaving a plain arrow behind.
 
 ## Villagers And Piglins
 
