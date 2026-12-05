@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Draw Lead Line's art out of the game's own.
 
-  icon         an oak fence post with a lead wound on it: the post cut from vanilla's oak planks,
-               the lead vanilla's own item
   lead_arrow   vanilla's arrow with a coil of lead knotted round the shaft, hanging under it in the
                lead's own browns, so it reads as an arrow first and a rope second
 
@@ -20,7 +18,6 @@ import zipfile
 import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-CLEAR = (0, 0, 0, 0)
 _JAR = None
 
 
@@ -189,32 +186,7 @@ def write_png(path, pixels):
     print("wrote %s (%dx%d)" % (path, width, height))
 
 
-def scale(pixels, n):
-    """Nearest neighbour only: these are pixel textures, never smooth them."""
-    return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
-
-
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
-
-
-def stamp(sprite, art, left, top):
-    """Lay art onto the sprite at (left, top); transparent source pixels leave
-    the sprite alone."""
-    for y, row in enumerate(art):
-        for x, px in enumerate(row):
-            if px[3] and 0 <= top + y < len(sprite) and 0 <= left + x < len(sprite[0]):
-                sprite[top + y][left + x] = px
-    return sprite
-
-
-def shade(px, factor):
-    """Darken (or brighten) a pixel, alpha untouched."""
-    return tuple(min(255, int(c * factor)) for c in px[:3]) + (px[3],)
-
-
 ASSETS = os.path.join(HERE, "src/main/resources/assets/lead-line-justfatlard")
-ICON = os.path.join(ASSETS, "icon.png")
 LEAD_ARROW = os.path.join(ASSETS, "textures/item/lead_arrow.png")
 
 # The coil, in the lead's own shades: L lit, M mid, D shadow. Knotted on the shaft at the top left
@@ -231,18 +203,6 @@ COIL = [
 COIL_LEFT, COIL_TOP = 7, 8
 
 
-def icon():
-    planks = vanilla("block/oak_planks.png")
-    lead = vanilla("item/lead.png")
-    out = blank()
-    # A post four pixels wide, darker down its edges, the way a fence post reads.
-    for y in range(16):
-        for x in range(6, 10):
-            px = planks[y][x]
-            out[y][x] = shade(px, 0.75) if x in (6, 9) else px
-    return stamp(out, lead, 0, 0)
-
-
 def lead_arrow():
     lead = vanilla("item/lead.png")
     shades = {"L": lead[2][5], "M": lead[2][4], "D": lead[3][7]}
@@ -255,7 +215,6 @@ def lead_arrow():
 
 
 def main():
-    write_png(ICON, scale(icon(), 8))
     write_png(LEAD_ARROW, lead_arrow())
 
 
