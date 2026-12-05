@@ -72,6 +72,15 @@ public final class Tethers {
 	private static final double PULL = 0.4;
 	/** In the air under a lead in hand, this near its length the lead takes them: a jump's step is let fall the rest. */
 	private static final double CATCH = 1.0;
+	/**
+	 * Feet this near a block top count as on it, for a lead in hand. The game's own word comes from the
+	 * player's client, and a server falling behind takes several of its moves in one tick, so for a tick
+	 * a player walking on the ground can read as in the air; the lead would take them for hanging and
+	 * draw them up its arc.
+	 */
+	private static final double GROUND_HAIR = 0.1;
+	/** Kept off the sides of the probe under the feet, so a wall the player stands flush against is not ground. */
+	private static final double PROBE_INSET = 1.0E-3;
 
 	/** A player's tether: the golem holding the far end, found once and kept. */
 	private static final class Tether {
@@ -328,7 +337,10 @@ public final class Tethers {
 		double length = hanging ? Math.max(SHORTEST, Math.min(LONGEST_HELD, climb(player, jumped, from))) : held;
 		if (length != held) setLength(player, holder, length);
 
-		boolean caught = distance > length || (under && !player.onGround() && distance > length - CATCH);
+		// On the ground, or a hair over it and neither climbing nor letting out: a tick of lag must not
+		// read a player walking as one in the air, caught by the lead and drawn up it.
+		boolean grounded = player.onGround() || (!reelingIn && !jumped && nearGround(player));
+		boolean caught = distance > length || (under && !grounded && distance > length - CATCH);
 		if (!caught) return;
 		Vec3 outward = out.scale(1 / distance);
 		// On the ground and not climbing, the lead only stops them going farther out. Drawn back along the
@@ -336,12 +348,24 @@ public final class Tethers {
 		double rise = anchor.y - waist.y;
 		Vec3 across = new Vec3(out.x, 0, out.z);
 		double radius = Math.sqrt(Math.max(0, length * length - rise * rise));
-		if (player.onGround() && !reelingIn && radius > 0.5 && across.length() > 1.0E-6) {
+		if (grounded && !reelingIn && radius > 0.5 && across.length() > 1.0E-6) {
 			Vec3 flat = across.normalize();
 			drawTo(player, new Vec3(anchor.x, waist.y, anchor.z).add(flat.scale(radius)), flat);
 		} else {
 			drawTo(player, anchor.add(outward.scale(length)), outward);
 		}
+	}
+
+	/**
+	 * Whether something solid is within {@link #GROUND_HAIR} under the player's feet: a thin slab below
+	 * them, kept off their sides, meets a block or anything else that can be stood on. Never loads a
+	 * chunk: collision reads only what is loaded.
+	 */
+	private static boolean nearGround(ServerPlayer player) {
+		AABB box = player.getBoundingBox();
+		AABB under = new AABB(box.minX + PROBE_INSET, box.minY - GROUND_HAIR, box.minZ + PROBE_INSET,
+			box.maxX - PROBE_INSET, box.minY, box.maxZ - PROBE_INSET);
+		return !player.level().noCollision(player, under);
 	}
 
 	private static void tell(ServerPlayer player, CopperGolem holder, Double length) {
