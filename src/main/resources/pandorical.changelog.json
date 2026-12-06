@@ -3,6 +3,9 @@
 		"A lead tied to a post, or shot on an arrow, to measure by, walk a circle round, rappel on and climb."
 	],
 	"versions": {
+		"1.1.6": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"1.1.5": [
 			"Every player's lead, rope grip and jump are forgotten when the server stops, so the next world opened in the same game starts with none.",
 			"A mod menu icon: steve rappelling down a stone cliff, leaning out on a lead run over the lip from a fence post at the top.",
