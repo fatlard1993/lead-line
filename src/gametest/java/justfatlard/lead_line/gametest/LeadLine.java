@@ -45,6 +45,9 @@ import java.util.UUID;
  * block-tip installed, the reading is on its card.
  */
 public final class LeadLine implements FabricClientGameTest {
+	/** A jump tap the server sees: it reads input once a tick, so a press and release in one of them is lost. */
+	private static final int TAP = 5;
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave save;
@@ -113,7 +116,7 @@ public final class LeadLine implements FabricClientGameTest {
 			check(server.computeOnServer(s -> !connection.getServerPlayer().onGround()), "the player is on the ground, not hanging");
 
 			// Each jump drops a step down the rope; holding one down drops no more than one.
-			context.getInput().holdKeyFor(options -> options.keyJump, 2);
+			context.getInput().holdKeyFor(options -> options.keyJump, TAP);
 			context.waitTicks(15);
 			double stepped = server.computeOnServer(s -> connection.getServerPlayer().getY());
 			check(stepped < hanging - 1.0, "a jump did not drop the player a step: " + hanging + " to " + stepped);
@@ -121,7 +124,7 @@ public final class LeadLine implements FabricClientGameTest {
 			context.waitTicks(15);
 			double held = server.computeOnServer(s -> connection.getServerPlayer().getY());
 			check(held > stepped - 2.5, "holding jump dropped more than a step: " + stepped + " to " + held);
-			context.getInput().holdKeyFor(options -> options.keyJump, 2);
+			context.getInput().holdKeyFor(options -> options.keyJump, TAP);
 			context.waitTicks(15);
 			double lowered = server.computeOnServer(s -> connection.getServerPlayer().getY());
 			check(lowered < held - 1.0, "a second jump did not drop another step: " + held + " to " + lowered);
@@ -314,7 +317,7 @@ public final class LeadLine implements FabricClientGameTest {
 			context.waitTicks(20);
 			check(server.computeOnServer(s -> TiedRopes.downOf(connection.getServerPlayer()) != null
 				&& connection.getServerPlayer().getY() > heldAt - 0.5), "the tied-off rope did not hold the player once they stopped sneaking");
-			context.getInput().holdKeyFor(options -> options.keyJump, 2);
+			context.getInput().holdKeyFor(options -> options.keyJump, TAP);
 			context.waitTicks(10);
 			double letOut = server.computeOnServer(s -> TiedRopes.downOf(connection.getServerPlayer()));
 			check(letOut > climbedTo + 1.0, "a jump on the tied-off rope did not let a step down: " + climbedTo + " to " + letOut + " down");
