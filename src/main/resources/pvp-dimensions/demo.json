@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Drover", "disguise": "minecraft:wandering_trader" },
     "name": "Lead Line",
     "icon": "lead-line-justfatlard:lead_arrow",
     "about": [
