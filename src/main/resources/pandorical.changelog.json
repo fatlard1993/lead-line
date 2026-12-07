@@ -3,6 +3,9 @@
 		"A lead tied to a post, or shot on an arrow, to measure by, walk a circle round, rappel on and climb."
 	],
 	"versions": {
+		"1.1.7": [
+			"The demo's guide is Drover as a wandering trader, where npcd is installed."
+		],
 		"1.1.6": [
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
