@@ -1,6 +1,6 @@
 package justfatlard.lead_line;
 
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.KeybindApi;
 import justfatlard.pandorical.api.PandoricalApi;
@@ -50,9 +50,9 @@ public class Main implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> dispatcher.register(Commands.literal("lead")
 			.then(Commands.literal("hold")
 				.executes(context -> Tethers.hold(context.getSource().getPlayerOrException(), null) ? 1 : 0)
-				.then(Commands.argument("length", DoubleArgumentType.doubleArg(Tethers.SHORTEST, Tethers.LONGEST_HELD))
+				.then(Commands.argument("length", DoubleArgument.doubleArg(Tethers.SHORTEST, Tethers.LONGEST_HELD))
 					.executes(context -> Tethers.hold(context.getSource().getPlayerOrException(),
-						DoubleArgumentType.getDouble(context, "length")) ? 1 : 0)))
+						DoubleArgument.getDouble(context, "length")) ? 1 : 0)))
 			.then(Commands.literal("free").executes(context -> {
 				Tethers.free(context.getSource().getPlayerOrException());
 				return 1;
