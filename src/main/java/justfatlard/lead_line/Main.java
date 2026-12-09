@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -26,7 +27,7 @@ import net.minecraft.world.item.Items;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "lead-line-justfatlard";
 	public static final Identifier LEAD_ARROW_ID = Identifier.fromNamespaceAndPath(MOD_ID, "lead_arrow");
-	public static final LeadArrowItem LEAD_ARROW = new LeadArrowItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, LEAD_ARROW_ID)));
+	public static final LeadArrowItem LEAD_ARROW = new LeadArrowItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, LEAD_ARROW_ID)).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
 
 	@Override
 	public void onInitialize() {
