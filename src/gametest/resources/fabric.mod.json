@@ -14,6 +14,7 @@
 	},
 	"depends": {
 		"lead-line-justfatlard": "*",
-		"fabric-client-gametest-api-v1": "*"
+		"fabric-client-gametest-api-v1": "*",
+		"block-tip": "*"
 	}
 }
