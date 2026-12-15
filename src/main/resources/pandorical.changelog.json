@@ -2,6 +2,7 @@
 	"overview": [
 		"A lead tied to a post, or shot on an arrow, to measure by, walk a circle round, rappel on and climb."
 	],
+	"group": "Getting around",
 	"versions": {
 		"1.1.9": [
 			"A dispenser fires the lead arrow again rather than dropping it, as 26.4 dispenses only what an item says to."
@@ -16,7 +17,6 @@
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
 		"1.1.5": [
-			"Every player's lead, rope grip and jump are forgotten when the server stops, so the next world opened in the same game starts with none.",
 			"A mod menu icon: steve rappelling down a stone cliff, leaning out on a lead run over the lip from a fence post at the top.",
 			"Backing away on a held lead keeps you on the ground even when the server lags, instead of lifting you up the lead's arc."
 		],
@@ -30,8 +30,7 @@
 			"A lead arrow's lead climbs from slack, stops you on the ground instead of lifting you when you back away, and lets go on a second K."
 		],
 		"1.1.1": [
-			"A demo to play in PvP Dimensions' onboarding.",
-			"Looking for a lead or a tied rope near a player checks only the copper golems loaded, and nothing at all where there are none, instead of searching the world around every sneaking player each tick."
+			"A demo to play in PvP Dimensions' onboarding."
 		],
 		"1.1.0": [
 			"Lead arrows: a lead and an arrow crafted together. Where one sticks its lead runs back to you, held at the length it flew, to climb by sneaking. Click a fence to tie it off there; shoot a creature to put it on a lead.",

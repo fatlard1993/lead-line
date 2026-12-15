@@ -18,6 +18,8 @@ Press **K** (rebindable, under Pandorical, and a button on the server's action m
 
 Held, the lead will not let you past its length: walk it taut round the post and you walk a perfect circle, which is how a round tower, a fountain or a dome's footprint gets laid out.
 
+A held length is kept through a restart.
+
 ## Rappelling
 
 Hold the lead at a length at the top of a drop, and step off. You hang from it. Each **jump** lets the lead run a step and drops you a block and a half down the wall; hold **sneak** to grip it and climb back up. A lead held at a length takes the fall out of whatever it catches, so it hurts no more than a ladder does. Against a wall works the same as hanging free.
@@ -50,10 +52,12 @@ Right-click the post you tied it to with an empty hand and the lead comes off it
 
 A lead arrow's lead ends with the session: after a restart, a stuck lead arrow is only an arrow to fetch.
 
-## Requirements
+## For server owners
 
-[Fence Posts](https://github.com/fatlard1993/fence-posts) 3.1 or later, which does the tying, and Pandorical, on the server and every client. A held length is kept through a restart.
+### Installing
 
-## License
+[Fence Posts](https://github.com/fatlard1993/fence-posts) 3.1 or later, which does the tying, and Pandorical, on the server and every client.
+
+### License
 
 MIT, see [LICENSE](LICENSE).
