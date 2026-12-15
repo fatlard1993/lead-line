@@ -11,7 +11,7 @@
 			"Runs on Minecraft 26.4."
 		],
 		"1.1.7": [
-			"The demo's guide is Drover as a wandering trader, where npcd is installed."
+			"Drover, a wandering trader, meets you in its demo."
 		],
 		"1.1.5": [
 			"Backing away on a held lead keeps you on the ground even when the server lags, instead of lifting you up the lead's arc."
@@ -23,7 +23,7 @@
 			"A lead arrow's lead climbs from slack, stops you on the ground instead of lifting you when you back away, and lets go on a second K."
 		],
 		"1.1.1": [
-			"A demo to play in PvP Dimensions' onboarding."
+			"A short demo to play, from Play demo on its page in the mod menu."
 		],
 		"1.1.0": [
 			"Lead arrows: a lead and an arrow crafted together. Where one sticks its lead runs back to you, held at the length it flew, to climb by sneaking. Click a fence to tie it off there; shoot a creature to put it on a lead.",
