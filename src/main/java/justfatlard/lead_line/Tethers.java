@@ -61,6 +61,12 @@ public final class Tethers {
 	/** A jump on the rope lets this much out: down the wall a step at a time. */
 	private static final double DROP_STEP = 1.5;
 	private static final double CLIMB_PER_TICK = 0.1;
+	/** Walking up a wall toward the lead's top, this far a tick: a ladder's pace. */
+	private static final double WALK_UP = 0.2;
+	/** Off the ground and pressing forward toward the lead's top, it is taken in this much a tick. */
+	private static final double REEL_PER_TICK = 0.3;
+	/** How far ahead of the player a wall counts as one they are walking into. */
+	private static final double WALL_PROBE = 0.1;
 	/** Past the length by more than this, the player is put back on it outright rather than drawn. */
 	private static final double SNAP_BACK = 1.5;
 	private static final int TELL_EVERY = 5;
@@ -333,6 +339,26 @@ public final class Tethers {
 		// Sneaking under it takes in the slack first, so a lead walked in under its arrow climbs at once.
 		boolean reelingIn = under && player.getLastClientInput().shift();
 		boolean hanging = under && (distance >= held - 0.3 || reelingIn);
+		if (!jumped && player.getLastClientInput().forward() && faces(player, anchor)) {
+			// Walking into a wall toward the lead's top walks them up it, over the lip of the block the
+			// lead runs from, the lead taken in as they go so it holds them wherever they stop.
+			if (player.getY() < Math.floor(anchor.y) + 1 && againstWall(player)) {
+				setLength(player, holder, distance);
+				Vec3 own = player.getKnownMovement();
+				player.setDeltaMovement(own.x, WALK_UP, own.z);
+				player.syncVelocity = true;
+				player.resetFallDistance();
+				return;
+			}
+			// Off the ground under it, the lead takes them in toward its top.
+			if (under && !player.onGround() && !nearGround(player)) {
+				double reeled = Math.max(SHORTEST, Math.min(held, distance) - REEL_PER_TICK);
+				setLength(player, holder, reeled);
+				Vec3 outward = out.scale(1 / distance);
+				drawTo(player, anchor.add(outward.scale(reeled)), outward);
+				return;
+			}
+		}
 		double from = reelingIn ? Math.min(held, distance) : held;
 		double length = hanging ? Math.max(SHORTEST, Math.min(LONGEST_HELD, climb(player, jumped, from))) : held;
 		if (length != held) setLength(player, holder, length);
@@ -354,6 +380,21 @@ public final class Tethers {
 		} else {
 			drawTo(player, anchor.add(outward.scale(length)), outward);
 		}
+	}
+
+	/** Whether the player faces the lead's top across the ground, or stands right under it. */
+	private static boolean faces(ServerPlayer player, Vec3 anchor) {
+		Vec3 toward = new Vec3(anchor.x - player.getX(), 0, anchor.z - player.getZ());
+		if (toward.length() < 0.5) return true;
+		return Vec3.directionFromRotation(0, player.getYRot()).dot(toward.normalize()) > 0;
+	}
+
+	/** Whether a block stands right in front of the player, above their feet. Never loads a chunk. */
+	private static boolean againstWall(ServerPlayer player) {
+		Vec3 ahead = Vec3.directionFromRotation(0, player.getYRot()).scale(WALL_PROBE);
+		AABB box = player.getBoundingBox();
+		AABB front = new AABB(box.minX, box.minY + GROUND_HAIR, box.minZ, box.maxX, box.maxY, box.maxZ).move(ahead.x, 0, ahead.z);
+		return !player.level().noCollision(player, front);
 	}
 
 	/**

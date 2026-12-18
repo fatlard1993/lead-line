@@ -225,6 +225,56 @@ public final class LeadLine implements FabricClientGameTest {
 			double slackUp = server.computeOnServer(s -> connection.getServerPlayer().getY());
 			check(slackUp > slackGround + 2.0, "sneaking did not climb a slack lead arrow's lead: " + slackGround + " to " + slackUp);
 
+			// A jump, then forward toward the arrow, and the lead takes them in through the air.
+			server.runOnServer(s -> connection.getServerPlayer().teleportTo(s.overworld(), range.getX() + 3.5, range.getY(), range.getZ() + 0.5,
+				java.util.Set.of(), 90, 0, false));
+			context.waitTicks(20);
+			server.runOnServer(s -> Tethers.hold(connection.getServerPlayer(), null));
+			double reelGround = server.computeOnServer(s -> connection.getServerPlayer().getY());
+			double reelFrom = reachOf(server, connection);
+			context.getInput().holdKey(options -> options.keyUp);
+			context.getInput().holdKeyFor(options -> options.keyJump, TAP);
+			context.waitTicks(25);
+			context.getInput().releaseKey(options -> options.keyUp);
+			double reelUp = server.computeOnServer(s -> connection.getServerPlayer().getY());
+			double reelTo = reachOf(server, connection);
+			check(reelUp > reelGround + 2.0 && reelTo < reelFrom - 2.0,
+				"jumping and walking toward the arrow did not draw the player in: " + reelGround + " to " + reelUp + " up, " + reelFrom + " to " + reelTo + " out");
+
+			// Walking into a wall toward the arrow walks them up it, and it holds them where they stop.
+			BlockPos wallFoot = range.east(1).south(1);
+			server.runOnServer(s -> {
+				for (int y = 0; y < 8; y++) s.overworld().setBlockAndUpdate(wallFoot.above(y), Blocks.STONE.defaultBlockState());
+				connection.getServerPlayer().teleportTo(s.overworld(), wallFoot.getX() + 0.5, wallFoot.getY(), wallFoot.getZ() + 1.5,
+					java.util.Set.of(), 180, 0, false);
+			});
+			context.waitTicks(20);
+			double wallGround = server.computeOnServer(s -> connection.getServerPlayer().getY());
+			context.getInput().holdKeyFor(options -> options.keyUp, 20);
+			context.waitTicks(10);
+			double wallUp = server.computeOnServer(s -> connection.getServerPlayer().getY());
+			check(wallUp > wallGround + 3.0, "walking into the wall toward the arrow did not walk the player up it: " + wallGround + " to " + wallUp);
+			// Walking into it facing away from the arrow takes them nowhere.
+			server.runOnServer(s -> {
+				Tethers.free(connection.getServerPlayer());
+				for (int y = 0; y < 8; y++) s.overworld().setBlockAndUpdate(wallFoot.south(2).above(y), Blocks.STONE.defaultBlockState());
+				connection.getServerPlayer().teleportTo(s.overworld(), wallFoot.getX() + 0.5, wallFoot.getY(), wallFoot.getZ() + 1.5,
+					java.util.Set.of(), 0, 0, false);
+			});
+			context.waitTicks(20);
+			server.runOnServer(s -> Tethers.hold(connection.getServerPlayer(), null));
+			double awayGround = server.computeOnServer(s -> connection.getServerPlayer().getY());
+			context.getInput().holdKeyFor(options -> options.keyUp, 20);
+			context.waitTicks(5);
+			double awayUp = server.computeOnServer(s -> connection.getServerPlayer().getY());
+			check(awayUp < awayGround + 1.5, "walking into a wall facing away from the arrow walked the player up it: " + awayGround + " to " + awayUp);
+			server.runOnServer(s -> {
+				for (int y = 0; y < 8; y++) {
+					s.overworld().setBlockAndUpdate(wallFoot.above(y), Blocks.AIR.defaultBlockState());
+					s.overworld().setBlockAndUpdate(wallFoot.south(2).above(y), Blocks.AIR.defaultBlockState());
+				}
+			});
+
 			// Backing away on the ground, the lead stops them at its length and does not lift them up its arc.
 			server.runOnServer(s -> {
 				Tethers.hold(connection.getServerPlayer(), 9.0);
