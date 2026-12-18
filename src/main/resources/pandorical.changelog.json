@@ -4,6 +4,9 @@
 	],
 	"group": "Getting around",
 	"versions": {
+		"1.1.12": [
+			"Walking into a wall toward a held lead's top walks you up it, and forward in the air under it reels you in."
+		],
 		"1.1.9": [
 			"A dispenser fires the lead arrow again rather than dropping it, as 26.4 dispenses only what an item says to."
 		],
