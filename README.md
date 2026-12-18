@@ -1,5 +1,7 @@
 # Lead Line
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/lead-line"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 A lead tied to a post, or shot on an arrow, to measure by, walk a circle round, rappel on and climb.
 
 ## Screenshots
