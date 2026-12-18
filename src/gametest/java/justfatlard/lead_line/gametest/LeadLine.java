@@ -241,19 +241,30 @@ public final class LeadLine implements FabricClientGameTest {
 			check(reelUp > reelGround + 2.0 && reelTo < reelFrom - 2.0,
 				"jumping and walking toward the arrow did not draw the player in: " + reelGround + " to " + reelUp + " up, " + reelFrom + " to " + reelTo + " out");
 
+			check(server.computeOnServer(s -> Tethers.holderOf(connection.getServerPlayer()) != null), "drawn in toward the arrow, the player let go of its lead");
+
 			// Walking into a wall toward the arrow walks them up it, and it holds them where they stop.
 			BlockPos wallFoot = range.east(1).south(1);
 			server.runOnServer(s -> {
+				// Run free first, or held at the length it was reeled to the lead draws them straight back up.
+				Tethers.free(connection.getServerPlayer());
 				for (int y = 0; y < 8; y++) s.overworld().setBlockAndUpdate(wallFoot.above(y), Blocks.STONE.defaultBlockState());
 				connection.getServerPlayer().teleportTo(s.overworld(), wallFoot.getX() + 0.5, wallFoot.getY(), wallFoot.getZ() + 1.5,
 					java.util.Set.of(), 180, 0, false);
 			});
 			context.waitTicks(20);
+			server.runOnServer(s -> Tethers.hold(connection.getServerPlayer(), null));
 			double wallGround = server.computeOnServer(s -> connection.getServerPlayer().getY());
 			context.getInput().holdKeyFor(options -> options.keyUp, 20);
 			context.waitTicks(10);
 			double wallUp = server.computeOnServer(s -> connection.getServerPlayer().getY());
-			check(wallUp > wallGround + 3.0, "walking into the wall toward the arrow did not walk the player up it: " + wallGround + " to " + wallUp);
+			String wallState = server.computeOnServer(s -> {
+				ServerPlayer player = connection.getServerPlayer();
+				CopperGolem holder = Tethers.holderOf(player);
+				return "holder " + (holder == null ? "none" : Tethers.anchorOf(holder)) + ", held " + Tethers.lengthOf(player)
+					+ ", at " + player.position() + ", yaw " + player.getYRot() + ", forward " + player.getLastClientInput().forward();
+			});
+			check(wallUp > wallGround + 3.0, "walking into the wall toward the arrow did not walk the player up it: " + wallGround + " to " + wallUp + "; " + wallState);
 			// Walking into it facing away from the arrow takes them nowhere.
 			server.runOnServer(s -> {
 				Tethers.free(connection.getServerPlayer());
