@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
@@ -415,12 +414,7 @@ public final class Tethers {
 
 	/** How far out the player is from the post, how far above or below it, and the length the lead is held at. */
 	static String describe(ServerPlayer player, CopperGolem holder, Double length) {
-		BlockPos post = BlockPos.containing(anchorOf(holder));
-		double across = Math.hypot(player.getX() - (post.getX() + 0.5), player.getZ() - (post.getZ() + 0.5));
-		double rise = player.getY() - post.getY();
-		String height = Math.abs(rise) < 0.5 ? "level with the post" : one(Math.abs(rise)) + (rise > 0 ? " up" : " down");
-		String line = one(across) + " blocks out, " + height;
-		return length == null ? line : line + ", held at " + one(length);
+		return Reading.describe(anchorOf(holder), player.position(), length);
 	}
 
 	/** The reading for this player, or null when they hold no lead from a post: what block-tip's card shows. */
@@ -432,7 +426,7 @@ public final class Tethers {
 	}
 
 	static String one(double value) {
-		return String.format(java.util.Locale.ROOT, "%.1f", value);
+		return Reading.one(value);
 	}
 
 	private static boolean say(ServerPlayer player, String key, String fallback) {

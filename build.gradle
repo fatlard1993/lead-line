@@ -41,6 +41,16 @@ dependencies {
 		throw new GradleException("block-tip ${blockTipProps.getProperty('mod_version')} is not built. Run ./gradlew build in ../block-tip first.")
 	}
 	implementation files(blockTipJar)
+
+	testImplementation "org.junit.jupiter:junit-jupiter:5.12.2"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+	useJUnitPlatform()
+	// The game writes its log beside whatever directory it starts in; keep that out of the repo.
+	workingDir = layout.buildDirectory.dir("test-run").get().asFile
+	doFirst { workingDir.mkdirs() }
 }
 
 // Fabric tests these predicates against the loader's *normalized* game version,

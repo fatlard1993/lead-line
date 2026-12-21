@@ -35,7 +35,12 @@ public final class TiedRopes {
 	private record Grip(CopperGolem holder, double down) {}
 
 	/** A rope's two ends, high first. */
-	private record Rope(Vec3 top, Vec3 bottom) {
+	record Rope(Vec3 top, Vec3 bottom) {
+		/** The rope between these two ends, whichever is given first: it is measured from the high one. */
+		static Rope between(Vec3 one, Vec3 other) {
+			return one.y >= other.y ? new Rope(one, other) : new Rope(other, one);
+		}
+
 		double length() {
 			return top.distanceTo(bottom);
 		}
@@ -61,9 +66,7 @@ public final class TiedRopes {
 	/** The rope this golem holds one end of, tied off at a fence knot; null while it is in a hand or gone. */
 	private static Rope ropeOf(CopperGolem holder) {
 		if (holder.isRemoved() || !Tethers.isHolder(holder) || !(holder.getLeashHolder() instanceof LeashFenceKnotEntity knot) || knot.isRemoved()) return null;
-		Vec3 one = Tethers.anchorOf(holder);
-		Vec3 other = knot.getRopeHoldPosition(1.0F);
-		return one.y >= other.y ? new Rope(one, other) : new Rope(other, one);
+		return Rope.between(Tethers.anchorOf(holder), knot.getRopeHoldPosition(1.0F));
 	}
 
 	/** This tick, for a player on a tied rope or sneaking to take hold of one; true when the rope has them and nothing else should. */
