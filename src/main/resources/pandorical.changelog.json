@@ -4,6 +4,9 @@
 	],
 	"group": "Getting around",
 	"versions": {
+		"1.1.17": [
+			"A wandering trader may bring four lead arrows, first in his list, for 3 emeralds."
+		],
 		"1.1.14": [
 			"The fletching table's lead arrows are in its recipe book once you hold a lead."
 		],
