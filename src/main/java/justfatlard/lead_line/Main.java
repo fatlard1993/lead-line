@@ -36,6 +36,7 @@ public class Main implements ModInitializer {
 			.model(MOD_ID + ":item/lead_arrow")
 			.maxStackSize(64));
 		PandoricalApi.content().registerModAssets(MOD_ID);
+		Finds.register();
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output ->
 			output.insertAfter(Items.SPECTRAL_ARROW, LEAD_ARROW));
 		ArrowLeads.register();

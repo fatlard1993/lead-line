@@ -10,7 +10,8 @@
 		"fabric-client-gametest": [
 			"justfatlard.lead_line.gametest.LeadLine",
 			"justfatlard.lead_line.gametest.LeadArrowPictured",
-			"justfatlard.lead_line.gametest.TraderCurio"
+			"justfatlard.lead_line.gametest.TraderCurio",
+			"justfatlard.lead_line.gametest.FletcherGivesLeadArrows"
 		]
 	},
 	"depends": {
