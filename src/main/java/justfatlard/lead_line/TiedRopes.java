@@ -28,8 +28,8 @@ public final class TiedRopes {
 
 	/** How near the waist a rope must pass to be taken hold of: an arm's length, and the lead's sag. */
 	private static final double REACH = 1.2;
-	/** Far enough to find a rope passing within reach, from either end of the longest. */
-	private static final double SEARCH = Tethers.LONGEST / 2 + 2;
+	/** Far enough to find a rope passing within reach from its far end: only one end has a golem to find. */
+	private static final double SEARCH = Tethers.LONGEST + 2;
 
 	/** Which rope a player holds, by the golem at one end of it, and how far down it from its high end. */
 	private record Grip(CopperGolem holder, double down) {}

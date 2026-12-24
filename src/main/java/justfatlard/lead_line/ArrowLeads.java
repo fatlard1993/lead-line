@@ -54,9 +54,8 @@ import java.util.Map;
  * itself, at the arrow, and then the arrow left behind is a plain one. Nothing is ever doubled.
  *
  * <p>Clicked on a fence, the lead is tied off there, running from the arrow to the fence, a fixed rope;
- * clicking the knot takes it back in hand. The game ties leads to fences too, but only those within
- * sixteen blocks, and lets them snap at twelve; an arrow's lead runs to forty-eight, so these are
- * tied here, ahead of the game and of fence-posts.
+ * clicking the knot takes it back in hand. The game ties leads to fences too, but would leave the player's
+ * held length behind, so these are tied here, ahead of the game and of fence-posts.
  *
  * <p>Shot into a creature that can wear a lead, the arrow does it no harm: the lead goes on it, held
  * by the shooter as if put on by hand, and the arrow drops beside it a plain arrow. Too far off, or
@@ -267,7 +266,8 @@ public final class ArrowLeads {
 		}
 		// Taken back, shaken loose, or left behind in another dimension: the lead goes with the arrow.
 		Entity end = holder.getLeashHolder();
-		boolean heldHere = (end instanceof ServerPlayer || end instanceof LeashFenceKnotEntity) && end.level() == level && !end.isRemoved();
+		boolean heldHere = (end instanceof ServerPlayer || end instanceof LeashFenceKnotEntity) && end.level() == level
+			&& (!end.isRemoved() || LongLeads.unloaded(end));
 		if (arrow.isRemoved() || !((AbstractArrowAccessor) arrow).leadLine$isInGround() || !heldHere) {
 			release(holder);
 			return;

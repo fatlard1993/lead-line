@@ -49,7 +49,7 @@ public final class Tethers {
 
 	/** fence-posts' mark on the golem that holds the near end of a lead tied from a post. */
 	public static final String HOLDER_TAG = "fence-posts.lead";
-	/** As far as a lead held from a post reaches before it snaps; vanilla's twelve is too short to measure with. */
+	/** As far as a lead from a post reaches before it snaps, in hand or tied to a second post; vanilla's twelve is too short to measure with. */
 	public static final double LONGEST = 48.0;
 	/** The longest a lead can be held at: short of where it snaps, so a held lead is never drawn to breaking. */
 	public static final double LONGEST_HELD = LONGEST - 2;
@@ -143,12 +143,8 @@ public final class Tethers {
 		return found;
 	}
 
-	/** Whether this golem holds the far end of a lead in a player's hand, from a post or a lead arrow. */
-	public static boolean holdsForPlayer(Entity entity) {
-		return isHolder(entity) && ((CopperGolem) entity).getLeashHolder() instanceof ServerPlayer;
-	}
-
-	static boolean isHolder(Entity entity) {
+	/** Whether this golem holds one end of a lead, from a post or a lead arrow. */
+	public static boolean isHolder(Entity entity) {
 		return entity instanceof CopperGolem golem && (golem.entityTags().contains(HOLDER_TAG) || ArrowLeads.isHolder(golem));
 	}
 

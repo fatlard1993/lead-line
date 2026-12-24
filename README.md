@@ -8,7 +8,7 @@ A lead tied to a post, or shot on an arrow, to measure by, walk a circle round, 
 
 ## What to know
 
-- **Tie a lead to a fence** and walk away holding the other end. You are told how far out you are from the post, and how far above or below it. The lead runs up to 48 blocks from the post before it snaps, rather than vanilla's twelve.
+- **Tie a lead to a fence** and walk away holding the other end. You are told how far out you are from the post, and how far above or below it. The lead runs up to 48 blocks from the post before it snaps, rather than vanilla's twelve, and ties to a second fence at any length up to that.
 - **Press K** and the lead is held at the length it runs now; press it again to let it run free. Walk it taut round the post and you walk a perfect circle.
 - **Rappel**: hold the lead at a length at the top of a drop, and step off. Each **jump** drops you down the wall; hold **sneak** to climb back up.
 - **A lead and an arrow, crafted together, make a lead arrow.** Shoot it into a ceiling, the underside of a bridge or the lip of a ledge, and **sneak** to climb it.
