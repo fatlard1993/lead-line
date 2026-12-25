@@ -4,6 +4,9 @@
 	],
 	"group": "Getting around",
 	"versions": {
+		"1.1.19": [
+			"A lead ties from one post to another up to 48 blocks apart, rather than vanilla's twelve."
+		],
 		"1.1.18": [
 			"A fletcher gives a hero of the village four lead arrows now and then, about one gift in ten."
 		],
